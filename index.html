@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advancing Workflow</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+  font-family: 'Inter', system-ui, sans-serif; 
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  min-height: 100vh;
+  color: #e2e8f0;
+  padding: 40px;
+}
+.container { max-width: 1400px; margin: 0 auto; }
+
+/* Header */
+header { text-align: center; margin-bottom: 50px; }
+.badge { 
+  display: inline-block;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  color: #22d3ee; background: rgba(34,211,238,0.1);
+  border: 1px solid rgba(34,211,238,0.3);
+  padding: 8px 20px; border-radius: 20px; margin-bottom: 20px;
+}
+h1 { 
+  font-size: 42px; font-weight: 700; 
+  background: linear-gradient(90deg, #fff, #22d3ee, #a78bfa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+.subtitle { color: #94a3b8; font-size: 16px; }
+
+/* Legend */
+.legend { display: flex; justify-content: center; gap: 40px; margin-bottom: 40px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.ass { background: #22d3ee; box-shadow: 0 0 10px rgba(34,211,238,0.5); }
+.dot.am { background: #a78bfa; box-shadow: 0 0 10px rgba(167,139,250,0.5); }
+.dot.org { background: #fbbf24; box-shadow: 0 0 10px rgba(251,191,36,0.5); }
+.legend-label { font-size: 13px; color: #94a3b8; }
+
+/* Phase */
+.phase { 
+  background: rgba(30,41,59,0.7); 
+  backdrop-filter: blur(10px);
+  border-radius: 16px; 
+  margin-bottom: 20px; 
+  overflow: hidden;
+  border: 1px solid rgba(148,163,184,0.1);
+}
+.phase-bar { height: 4px; }
+.phase-bar.p1 { background: linear-gradient(90deg, #22d3ee, #06b6d4); }
+.phase-bar.p2 { background: linear-gradient(90deg, #10b981, #34d399); }
+.phase-bar.p3 { background: linear-gradient(90deg, #a78bfa, #8b5cf6); }
+.phase-bar.p4 { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+.phase-content { padding: 24px; }
+.phase-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.phase-num { 
+  font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  padding: 6px 14px; border-radius: 14px;
+}
+.p1 .phase-num { background: rgba(34,211,238,0.15); color: #22d3ee; }
+.p2 .phase-num { background: rgba(16,185,129,0.15); color: #10b981; }
+.p3 .phase-num { background: rgba(167,139,250,0.15); color: #a78bfa; }
+.p4 .phase-num { background: rgba(251,191,36,0.15); color: #fbbf24; }
+.phase-title { font-size: 18px; font-weight: 600; color: #f1f5f9; }
+
+/* Steps Grid */
+.steps { display: grid; gap: 14px; }
+.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.cols-6 { grid-template-columns: repeat(6, 1fr); }
+.cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+/* Step Card */
+.step { 
+  background: rgba(51,65,85,0.5); 
+  border-radius: 12px; 
+  padding: 16px;
+  border: 1px solid rgba(148,163,184,0.1);
+  transition: all 0.2s;
+}
+.step:hover { 
+  transform: translateY(-2px); 
+  border-color: rgba(148,163,184,0.2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.step-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.step-num { font-size: 10px; color: #64748b; font-weight: 500; letter-spacing: 1px; }
+.role { font-size: 9px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+.role.ass { background: rgba(34,211,238,0.15); color: #22d3ee; }
+.role.am { background: rgba(167,139,250,0.15); color: #a78bfa; }
+.role.org { background: rgba(251,191,36,0.15); color: #fbbf24; }
+.role.both { background: linear-gradient(90deg, rgba(34,211,238,0.15), rgba(167,139,250,0.15)); color: #e2e8f0; }
+.step-title { font-size: 13px; font-weight: 600; color: #f1f5f9; margin-bottom: 12px; line-height: 1.4; }
+.step-row { display: flex; gap: 8px; margin-bottom: 6px; font-size: 11px; }
+.step-label { color: #64748b; min-width: 50px; font-weight: 500; }
+.step-value { color: #94a3b8; }
+.tag { 
+  display: inline-block;
+  background: rgba(59,130,246,0.15); color: #60a5fa;
+  padding: 2px 6px; border-radius: 4px; font-size: 10px;
+  margin-right: 4px; margin-bottom: 2px;
+}
+
+/* Connector */
+.connector { display: flex; justify-content: center; padding: 10px 0; }
+.connector-dot { 
+  width: 12px; height: 12px; 
+  background: #1e293b; 
+  border: 2px solid #475569; 
+  border-radius: 50%; 
+}
+
+/* Stats */
+.stats { 
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  background: rgba(30,41,59,0.7); 
+  backdrop-filter: blur(10px);
+  border-radius: 16px; padding: 30px;
+  border: 1px solid rgba(148,163,184,0.1);
+  margin-top: 30px;
+}
+.stat { text-align: center; }
+.stat-value { 
+  font-size: 36px; font-weight: 700;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+/* Footer */
+footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(148,163,184,0.1); }
+footer p { font-size: 12px; color: #64748b; }
+footer span { color: #22d3ee; }
+
+@media (max-width: 1200px) {
+  .cols-4, .cols-6, .cols-5 { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">PRO SERVICES WORKFLOW</div>
+    <h1>Advancing Workflow</h1>
+    <p class="subtitle">End-to-End Process: Offer Accepted → Event Activation</p>
+  </header>
+
+  <div class="legend">
+    <div class="legend-item"><span class="dot ass"></span><span class="legend-label">Account Support Specialist (ASS)</span></div>
+    <div class="legend-item"><span class="dot am"></span><span class="legend-label">Account Manager (AM)</span></div>
+    <div class="legend-item"><span class="dot org"></span><span class="legend-label">Organizer (ORG)</span></div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase p1">
+    <div class="phase-bar p1"></div>
+    <div class="phase-content">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 1</span>
+        <h2 class="phase-title">Offer Management & Initial Setup</h2>
+      </div>
+      <div class="steps cols-4">
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 01</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Follow up on Pending Offers</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">PO created in Purchase Order board</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Email</span><span class="tag">Google Voice</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Organizations contacted</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 02</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Move PO to "Offers Being Called"</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Follow-up sent</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Asana</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">PO moved to Being Called</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 03</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Move PO to "Needs Replacement" or "Completed"</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Offer declined or no response</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Asana</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">PO moved with qty noted</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 04</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Update Master Advance with Accepted Offers</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Offers accepted</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Master Advance Doc</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Event added to Master Advance</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-dot"></div></div>
+
+  <!-- PHASE 2 -->
+  <div class="phase p2">
+    <div class="phase-bar p2"></div>
+    <div class="phase-content">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 2</span>
+        <h2 class="phase-title">Shipping Coordination</h2>
+      </div>
+      <div class="steps cols-4">
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 05</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Create Shipping Information Sheet</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Offers accepted</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Google Sheets</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Shipping info sheet created</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 06</span><span class="role am">AM</span></div>
+          <div class="step-title">Identify Brand/Vendor Warehouse Shipping</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Cart built</span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Shipping source identified</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 07</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Update Shipping Status in Master Advance</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Shipping info sheet created</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Master Advance Doc</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Shipping info marked complete</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 08</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Add Shipping Sheet to Brand Activations</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Shipping sheet created</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Asana</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Sheet linked to Brand Activation</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 09</span><span class="role am">AM</span></div>
+          <div class="step-title">Send Shipping Sheet for Vendor Quotes</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Shipping via warehouse vendor</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Email</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Shipping quotes requested</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 10</span><span class="role am">AM</span></div>
+          <div class="step-title">Select Shipping Vendor</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Shipping quotes received</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Email</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Shipper selected</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 11</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Have Vendor/Brand Send Products</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Shipper identified</span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Products shipped</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 12</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Get Tracking for Shipments</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Tracking received</span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Tracking info captured</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-dot"></div></div>
+
+  <!-- PHASE 3 -->
+  <div class="phase p3">
+    <div class="phase-bar p3"></div>
+    <div class="phase-content">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 3</span>
+        <h2 class="phase-title">Execution Preparation</h2>
+      </div>
+      <div class="steps cols-6">
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 13</span><span class="role am">AM</span></div>
+          <div class="step-title">Complete Brand Activation Details</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Client provided activation details</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Asana</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Brand Activation info completed</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 14</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Generate UTM Links for Organizer Omni Executions</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Brand Activation info completed</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Automated UTM System</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">UTM links generated for execution guidelines</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 15</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Create Execution Guidelines</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Brand Activation info completed</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Google Docs</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Execution guidelines created</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 16</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Send Guidelines + Tracking to Organizers</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Execution guidelines created</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Email</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Guidelines sent to organizers</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 17</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Update EG + Shipping in Master Advance</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">EG sent to organizers</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Master Advance Doc</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">EG status updated & linked</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 18</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Hire Photographer (if requested)</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Photography required</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Thumbtack</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Photographer booked</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-dot"></div></div>
+
+  <!-- PHASE 4 -->
+  <div class="phase p4">
+    <div class="phase-bar p4"></div>
+    <div class="phase-content">
+      <div class="phase-header">
+        <span class="phase-num">PHASE 4</span>
+        <h2 class="phase-title">Event Execution & Recap</h2>
+      </div>
+      <div class="steps cols-5">
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 19</span><span class="role org">ORG</span></div>
+          <div class="step-title">Organizer Submits Event Recap</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Event completed</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Recess Platform</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Event recap submitted</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 20</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Review & Approve Event Recap</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Event recap submitted</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Recess Platform</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Recap approved, organizer cleared for payment</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 21</span><span class="role both">ASS + AM</span></div>
+          <div class="step-title">Create Brand Recap</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Event recap approved</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Google Slides</span><span class="tag">Landing Page</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Brand recap completed, ready to share to AM</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 22</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Move Task to "Account Manager to Review"</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Recap created</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Asana - End of Month Recap</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">AM to provide edits</span></div>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">STEP 23</span><span class="role ass">ASS</span></div>
+          <div class="step-title">Edit Recap if AM Provides Edits</div>
+          <div class="step-row"><span class="step-label">Trigger</span><span class="step-value">Edits available</span></div>
+          <div class="step-row"><span class="step-label">Platform</span><span class="step-value"><span class="tag">Google Slides</span><span class="tag">Landing Page</span></span></div>
+          <div class="step-row"><span class="step-label">Output</span><span class="step-value">Recap completed for AM to present</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="stat-value">23</div><div class="stat-label">Total Steps</div></div>
+    <div class="stat"><div class="stat-value">4</div><div class="stat-label">Phases</div></div>
+    <div class="stat"><div class="stat-value">10+</div><div class="stat-label">Platforms</div></div>
+    <div class="stat"><div class="stat-value">3</div><div class="stat-label">Roles</div></div>
+  </div>
+
+  <footer><p>Advancing Workflow Documentation • <span>PRO Services</span></p></footer>
+</div>
+</body>
+</html>
